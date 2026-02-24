@@ -1,0 +1,48 @@
+<div class="container">
+  <h2>Lista de Usuarios</h2>
+  
+  <div class="info-section" *ngIf="edadMaxima !== null">
+    <p><strong>Edad Máxima:</strong> {{ edadMaxima }}</p>
+  </div>
+
+  <div class="form-section">
+    <h3>Crear Usuario</h3>
+    <input 
+      type="text" 
+      [(ngModel)]="nuevoNombre" 
+      placeholder="Nombre"
+      class="form-input"
+    />
+    <input 
+      type="number" 
+      [(ngModel)]="nuevaEdad" 
+      placeholder="Edad"
+      class="form-input"
+    />
+    <button (click)="crearUsuario()" class="btn-crear">Crear</button>
+  </div>
+
+  <div class="filter-section">
+    <input 
+      type="text" 
+      [(ngModel)]="filtroNombre" 
+      (input)="filtrarUsuarios()"
+      placeholder="Filtrar por nombre..."
+      class="filter-input"
+    />
+  </div>
+
+  <div class="usuarios-list">
+    <div 
+      *ngFor="let usuario of usuariosFiltrados" 
+      class="usuario-item"
+      (click)="mostrarEdad(usuario)"
+    >
+      {{ usuario.nombre }}
+    </div>
+  </div>
+
+  <div class="edad-display" *ngIf="edadSeleccionada !== null">
+    <p><strong>Edad:</strong> {{ edadSeleccionada }}</p>
+  </div>
+</div>
